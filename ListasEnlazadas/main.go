@@ -1,58 +1,95 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"math/rand"
+	"time"
+)
 
 func main() {
-	lista := Listas{}
 
-	lista.InsertarFinal(10)
-	lista.InsertarFinal(20)
-	lista.InsertarFinal(5)
+	pila := Pila{}
 
-	fmt.Println("Lista original:")
-	lista.Imprimir()
+	fmt.Print("Creacion de una pila\n")
+	pila.Imprimir()
 
-	fmt.Println("Buscar un dato:", lista.Buscar(20))
+	fmt.Println("agregar datos (PUSH)")
+	pila.push(19)
+	pila.push(34)
+	pila.push(43)
+	pila.push(53)
+	pila.push(32)
+	pila.push(55)
+	pila.push(76)
+	pila.push(18)
+	pila.push(13)
+	pila.push(15)
+	pila.push(16)
+	pila.push(88)
+	pila.push(11)
+	pila.push(12)
+	pila.push(37)
+	pila.push(111)
+	pila.push(10)
+	pila.Imprimir()
 
-	lista.Eliminar(5)
+	fmt.Println("Tamaño de la Pila")
+	tamanio := pila.Tamanio()
+	fmt.Println("Tamaño:", tamanio)
 
-	fmt.Println("Lista después de eliminar 5:")
-	lista.Imprimir()
+	// ==========================
+	// TAREA 1
+	// ==========================
+	fmt.Println("\n===== EJERCICIO 1 =====")
 
-	fmt.Println("Longitud de la lista:", lista.Longitud())
+	pares, impares := SepararParesImpares(&pila)
 
-	ultimo, err := lista.Ultimo()
-	if err != nil {
-		fmt.Println(err)
-	} else {
-		fmt.Println("Último valor:", ultimo)
+	fmt.Println("Pila de pares:")
+	pares.Imprimir()
+
+	fmt.Println("Pila de impares:")
+	impares.Imprimir()
+
+	// ==========================
+	// TAREA 2
+	// ==========================
+	fmt.Println("\n===== EJERCICIO 2 =====")
+
+	pilaInvertir := Pila{}
+
+	pilaInvertir.push(1)
+	pilaInvertir.push(2)
+	pilaInvertir.push(3)
+	pilaInvertir.push(4)
+	pilaInvertir.push(5)
+
+	fmt.Println("Pila original:")
+	pilaInvertir.Imprimir()
+
+	invertida := InvertirPila(&pilaInvertir)
+
+	fmt.Println("Pila invertida:")
+	invertida.Imprimir()
+
+	// ==========================
+	// TAREA 3
+	// ==========================
+	fmt.Println("\n===== EJERCICIO 3 =====")
+
+	rand.Seed(time.Now().UnixNano())
+
+	vector := make([]int, 10)
+
+	for i := 0; i < len(vector); i++ {
+		vector[i] = rand.Intn(100)
 	}
 
-	lista.InsertarDespues(10, 15)
+	fmt.Println("Datos aleatorios:")
 
-	fmt.Println("Lista después de insertar 15 después del penúltimo dato:")
-	lista.Imprimir()
+	for i := 0; i < len(vector); i++ {
+		fmt.Print(vector[i], " ")
+	}
 
-	// Agregar más datos para probar las nuevas funciones
-	lista.InsertarFinal(20)
-	lista.InsertarFinal(20)
-	lista.InsertarFinal(30)
-	lista.InsertarFinal(30)
-
-	fmt.Println("\nLista antes de invertir:")
-	lista.Imprimir()
-
-	lista.Invertir()
-	fmt.Println("Lista invertida:")
-	lista.Imprimir()
-
-	lista.Invertir()
-
-	fmt.Println("\nLista antes de eliminar duplicados:")
-	lista.Imprimir()
-
-	lista.EliminarDuplicados()
-	fmt.Println("Lista después de eliminar duplicados:")
-	lista.Imprimir()
+	fmt.Println("\nTamaño del vector:", len(vector))
 
 }
