@@ -1,0 +1,166 @@
+package main 
+
+import "fmt"
+
+//pila vacia
+type Pila struct{
+  tope *Nodo
+  tamanio int
+}
+
+func PilaNueva() *Pila{
+return &Pila{
+  tope: nil,
+  tamanio: 0,
+}
+
+}
+
+
+// Peek retorna el elemento del tope sin eliminarlo
+func (pila *Pila) Peek() (interface{}, error) {
+    if pila.EstaVacia() {
+        return nil, fmt.Errorf("error: pila vacía")
+    }
+    return pila.tope.Valor, nil
+}
+
+// EstaVacia verifica si la pila está vacía
+func (pila *Pila) Si_EstaVacia() bool {
+    return pila.tope == nil
+}
+
+// Tamaño retorna el número de elementos en la pila
+func (pila *Pila) Tamanio() int {
+    return pila.tamanio
+}
+
+// Imprimir muestra todos los elementos de la pila
+func (pila *Pila) Imprimir() {
+    if pila.EstaVacia() {
+        fmt.Println("Pila vacía")
+        return
+    }
+    actual := pila.tope
+    fmt.Print("Tope -> ")
+    for actual != nil {
+        fmt.Printf("%v -> ", actual.Valor)
+        actual = actual.Siguiente
+    }
+    fmt.Println("nil")
+}
+
+// Vaciar elimina todos los elementos de la pila
+func (pila *Pila) Vaciar() {
+    pila.tope = nil
+    pila.tamanio = 0
+}
+
+//PUSH
+func (pila *Pila) push(valor interface{}){
+   nuevoNodo := NuevoNodo(valor)
+   nuevoNodo.Siguiente = pila.tope
+   pila.tope = nuevoNodo
+   pila.tamanio++
+}
+
+// Pop elimina y retorna el elemento del tope de la pila
+func (pila *Pila) Pop() (interface{}, error) {
+    if pila.EstaVacia() {
+        return nil, fmt.Errorf("error: pila vacía")
+    }
+    valor := pila.tope.Valor
+    pila.tope = pila.tope.Siguiente
+    pila.tamanio--
+    return valor, nil
+}
+
+func (pila *Pila) EstaVacia() bool{
+	return pila.tope == nil
+}
+
+	func SepararParesImpares(p *Pila) (*Pila, *Pila) {
+	pares := PilaNueva()
+	impares := PilaNueva()
+
+	for !p.EstaVacia() {
+		valor, _ := p.Pop()
+		numero := valor.(int)
+
+		if numero%2 == 0 {
+			pares.push(numero)
+		} else {
+			impares.push(numero)
+		}
+	}
+
+	return pares, impares
+}
+
+func InvertirPila(p *Pila) *Pila {
+	invertida := PilaNueva()
+
+	for !p.EstaVacia() {
+		valor, _ := p.Pop()
+		invertida.push(valor)
+	}
+
+	return invertida
+}
+
+// ContarPares cuenta cuántos números pares hay en la pila sin modificarla
+func (pila *Pila) ContarPares() int {
+	contador := 0
+	actual := pila.tope
+	for actual != nil {
+		if numero, ok := actual.Valor.(int); ok {
+			if numero%2 == 0 {
+				contador++
+			}
+		}
+		actual = actual.Siguiente
+	}
+	return contador
+}
+
+func (pila *Pila) SumarElementos() int {
+	suma := 0
+	actual := pila.tope
+	for actual != nil {
+		if numero, ok := actual.Valor.(int); ok {
+			suma += numero
+		}
+		actual = actual.Siguiente
+	}
+	return suma
+}
+
+func (pila *Pila) EncontrarMaximo() (int, error) {
+	if pila.EstaVacia() {
+		return 0, fmt.Errorf("error: la pila está vacía")
+	}
+	actual := pila.tope
+	maximo := actual.Valor.(int)
+	for actual != nil {
+		if numero, ok := actual.Valor.(int); ok {
+			if numero > maximo {
+				maximo = numero
+			}
+		}
+		actual = actual.Siguiente
+	}
+	return maximo, nil
+}
+
+func (pila *Pila) EstaOrdenadaAscendente() bool {
+	actual := pila.tope
+	for actual != nil && actual.Siguiente != nil {
+		valorActual := actual.Valor.(int)
+		valorSiguiente := actual.Siguiente.Valor.(int)
+		if valorActual < valorSiguiente {
+			return false
+		}
+		actual = actual.Siguiente
+	}
+	return true
+}

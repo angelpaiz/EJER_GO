@@ -1,0 +1,62 @@
+package main 
+
+import (
+	"fmt"
+)
+
+func main(){
+	
+//--------Ejercicio Código 1--------
+   pila1 := PilaNueva()
+	pila1.push(5)
+	pila1.push(10)
+	pila1.push(7)
+	pila1.push(20)
+	pila1.push(3)
+
+	fmt.Println("EJERCICIO NO.1")
+	fmt.Print("Pila: ")
+	pila1.Imprimir()
+	fmt.Println("Resultado:", pila1.ContarPares())
+
+//--------Ejercicio 2 - Código 2-----
+	pila2 := PilaNueva()
+	pila2.push(10)
+	pila2.push(20)
+	pila2.push(30)
+	pila2.push(40)
+
+	fmt.Println("\nEJERCICIO NO.2")
+	fmt.Print("Pila: ")
+	pila2.Imprimir()
+	fmt.Println("Resultado:", pila2.SumarElementos())
+
+	
+
+//---------Ejercicio 3---------
+//LÍNEA DE DEVELOPERS-------------------------
+    pila3 := PilaNueva()
+	pila3.push(45)
+	pila3.push(12)
+	pila3.push(78)
+	pila3.push(23)
+	pila3.push(56)
+
+	fmt.Println("\nEJERCICIO NO.3")
+	fmt.Print("Pila: ")
+	pila3.Imprimir()
+	maximo, _ := pila3.EncontrarMaximo()
+	fmt.Println("Resultado:", maximo)
+	
+    pila4 := PilaNueva()
+pila4.push(1)
+pila4.push(3)
+pila4.push(5)
+pila4.push(7)
+
+fmt.Println("\nCODIGO 4")
+fmt.Print("Pila: ")
+pila4.Imprimir()
+fmt.Println("Resultado:", pila4.EstaOrdenadaAscendente())
+
+}
