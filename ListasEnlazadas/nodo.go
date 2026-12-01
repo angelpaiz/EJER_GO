@@ -1,6 +1,6 @@
 package main
 
-type Nodo struct{
-	Valor int
+type Nodo struct {
+	Valor     int
 	Siguiente *Nodo //Puntero al siguiente
 }
